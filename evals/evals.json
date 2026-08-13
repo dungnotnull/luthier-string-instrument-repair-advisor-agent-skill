@@ -1,0 +1,283 @@
+{
+  "skill_name": "luthier-string-instrument-repair-advisor",
+  "version": "1.0.0",
+  "description": "Test suite for String Instrument Repair & Setup Advisor skill",
+  "evals": [
+    {
+      "id": 1,
+      "name": "guitar-buzzing-diagnosis",
+      "prompt": "My acoustic guitar is buzzing when I fret the 7th-9th frets on the G string. What could be causing this and what should I do?",
+      "expected_output": "Symptom-based diagnosis identifying likely causes (insufficient relief, uneven frets) and recommending truss rod adjustment with professional referral if needed",
+      "category": "diagnostic",
+      "assertions": [
+        {
+          "name": "identifies-symptom-type",
+          "check": "output.includes('buzzing') && output.includes('middle-register')"
+        },
+        {
+          "name": "suggests-truss-rod-adjustment",
+          "check": "output.includes('truss rod') || output.includes('relief')"
+        },
+        {
+          "name": "includes-disclaimer",
+          "check": "output.toLowerCase().includes('disclaimer') || output.toLowerCase().includes('professional')"
+        },
+        {
+          "name": "provides-actionable-steps",
+          "check": "output.includes('adjust') || output.includes('measure') || output.includes('check')"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "violin-humidity-care",
+      "prompt": "I live in a very dry climate (20% humidity in winter). How should I care for my violin to prevent damage?",
+      "expected_output": "Environmental care guidance explaining humidity risks (40-60% ideal), case humidification methods, and monitoring recommendations",
+      "category": "care",
+      "assertions": [
+        {
+          "name": "specifies-ideal-humidity",
+          "check": "output.includes('40') && output.includes('60')"
+        },
+        {
+          "name": "recommends-case-humidification",
+          "check": "output.includes('case') && (output.includes('humidif') || output.includes('humidipak'))"
+        },
+        {
+          "name": "explains-risks",
+          "check": "output.includes('crack') || output.includes('damage') || output.includes('shrink')"
+        },
+        {
+          "name": "recommends-monitoring",
+          "check": "output.includes('monitor') || output.includes('check') || output.includes('hygrometer')"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "electric-guitar-setup-sequence",
+      "prompt": "I want to set up my electric guitar properly. What's the correct order for adjustments and why does the order matter?",
+      "expected_output": "Setup methodology explaining the industry-standard sequence: relief → action → nut → intonation, with rationale for interdependence",
+      "category": "setup",
+      "assertions": [
+        {
+          "name": "specifies-correct-order",
+          "check": "output.includes('relief') && output.includes('action') && output.includes('intonation') && output.toLowerCase().includes('order')"
+        },
+        {
+          "name": "explains-why-order-matters",
+          "check": "output.includes('affect') || output.includes('interdepend') || output.includes('change')"
+        },
+        {
+          "name": "includes-truss-rod-adjustment",
+          "check": "output.includes('truss rod')"
+        },
+        {
+          "name": "mentions-verification-steps",
+          "check": "output.includes('verify') || output.includes('check') || output.includes('test')"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "tonewood-selection-guidance",
+      "prompt": "I'm building a fingerstyle guitar and trying to decide between cedar and spruce for the top. What are the trade-offs?",
+      "expected_output": "Tonewood analysis comparing cedar (warm, mellow, quick response, lower headroom) vs. spruce (clear, articulate, strong fundamentals) with fingerstyle context",
+      "category": "acoustic",
+      "assertions": [
+        {
+          "name": "compares-cedar-characteristics",
+          "check": "output.toLowerCase().includes('cedar') && (output.includes('warm') || output.includes('mellow'))"
+        },
+        {
+          "name": "compares-spruce-characteristics",
+          "check": "output.toLowerCase().includes('spruce') && (output.includes('clear') || output.includes('articulate'))"
+        },
+        {
+          "name": "contextualizes-for-fingerstyle",
+          "check": "output.toLowerCase().includes('fingerstyle') || output.includes('light') || output.toLowerCase().includes('responsive')"
+        },
+        {
+          "name": "mentions-trade-offs",
+          "check": "output.includes('trade-off') || output.includes('however') || output.includes('but ')"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "structural-crack-triage",
+      "prompt": "I noticed a crack in the top of my 1970s Martin D-28. It doesn't seem to be getting worse. What should I do?",
+      "expected_output": "Structural triage classifying as Class D (high-value instrument + crack = immediate professional referral) with documentation guidance and monitoring instructions",
+      "category": "triage",
+      "assertions": [
+        {
+          "name": "identifies-high-value-instrument",
+          "check": "output.includes('vintage') || output.includes('valuable') || output.includes('Martin')"
+        },
+        {
+          "name": "recommends-professional-assessment",
+          "check": "output.toLowerCase().includes('professional') || output.includes('luthier')"
+        },
+        {
+          "name": "recommends-documentation",
+          "check": "output.includes('photo') || output.includes('document') || output.includes('record')"
+        },
+        {
+          "name": "includes-urgency-indication",
+          "check": "output.includes('immediate') || output.includes('urgent') || output.includes('prompt')"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "intonation-problem-diagnosis",
+      "prompt": "My electric guitar's 12th fret harmonic is in tune but the fretted note at the 12th fret is sharp. Only on the low E string. How do I fix this?",
+      "expected_output": "Intonation diagnosis identifying saddle position issue (too close to nut) with specific adjustment procedure (move saddle back) and verification steps",
+      "category": "diagnostic",
+      "assertions": [
+        {
+          "name": "identifies-intonation-issue",
+          "check": "output.toLowerCase().includes('intonation') && output.includes('sharp')"
+        },
+        {
+          "name": "identifies-cause",
+          "check": "output.includes('saddle') && (output.includes('close') || output.includes('short') || output.includes('back'))"
+        },
+        {
+          "name": "provides-adjustment-direction",
+          "check": "output.includes('back') || output.includes('away') || output.includes('further')"
+        },
+        {
+          "name": "includes-verification-steps",
+          "check": "output.includes('tune') && (output.includes('harmonic') || output.includes('check'))"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "cello-bridge-lifting-emergency",
+      "prompt": "The bridge on my cello seems to be lifting away from the body. I can see a small gap. Is this an emergency?",
+      "expected_output": "Structural triage identifying as Class D emergency (bridge lifting = serious structural issue) with immediate professional referral and stop-playing instruction",
+      "category": "triage",
+      "assertions": [
+        {
+          "name": "identifies-as-structural-issue",
+          "check": "output.includes('structural') || output.includes('serious') || output.includes('major')"
+        },
+        {
+          "name": "indicates-emergency-urgency",
+          "check": "output.includes('emergency') || output.includes('immediate') || output.includes('urgent')"
+        },
+        {
+          "name": "instructs-to-stop-playing",
+          "check": "output.includes('stop') || output.includes('don') || output.includes('avoid')"
+        },
+        {
+          "name": "recommends-professional-immediately",
+          "check": "output.toLowerCase().includes('professional') && (output.includes('immediate') || output.includes('right away'))"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "string-selection-guidance",
+      "prompt": "I play bluegrass flatpicking on a dreadnought. What string gauge should I use and why?",
+      "expected_output": "String selection guidance recommending medium to medium-heavy gauge for bluegrass flatpicking with explanation of tone/headroom benefits",
+      "category": "setup",
+      "assertions": [
+        {
+          "name": "recommends-medium-or-heavier-gauge",
+          "check": "output.toLowerCase().includes('medium') || output.includes('heavy') || output.includes('13')"
+        },
+        {
+          "name": "contextualizes-for-bluegrass",
+          "check": "output.toLowerCase().includes('bluegrass') || output.includes('flatpick') || output.includes('cut through')"
+        },
+        {
+          "name": "explains-benefits",
+          "check": "output.includes('tone') || output.includes('volume') || output.includes('headroom') || output.includes('fundamental')"
+        },
+        {
+          "name": "mentions-dreadnought-context",
+          "check": "output.toLowerCase().includes('dreadnought') || output.includes('large body')"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "classical-guitar-crack-emergency",
+      "prompt": "My classical guitar developed a crack running down the center of the top. It happened after I moved from a humid to a dry climate. What do I do?",
+      "expected_output": "Structural triage for crack on valuable instrument with humidity context, Class C/D classification, professional referral, and humidity guidance to prevent worsening",
+      "category": "triage",
+      "assertions": [
+        {
+          "name": "identifies-humidity-cause",
+          "check": "output.includes('humidity') || output.includes('dry') || output.includes('climate')"
+        },
+        {
+          "name": "classifies-seriousness",
+          "check": "output.includes('professional') || output.includes('luthier')"
+        },
+        {
+          "name": "addresses-humidity-control",
+          "check": "output.includes('humidif') || output.includes('40') || output.includes('60')"
+        },
+        {
+          "name": "warns-about-worsening",
+          "check": "output.includes('worsen') || output.includes('expand') || output.includes('delay')"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "action-adjustment-procedure",
+      "prompt": "The action on my acoustic guitar feels too high and it's hard to fret. I want to lower it. What's the proper way to do this?",
+      "expected_output": "Setup procedure for saddle height adjustment with specific measurement guidance, sanding technique, and verification steps",
+      "category": "setup",
+      "assertions": [
+        {
+          "name": "identifies-saddle-adjustment",
+          "check": "output.includes('saddle') || output.includes('bridge')"
+        },
+        {
+          "name": "includes-measurement-guidance",
+          "check": "output.includes('measure') || output.includes('mm') || output.includes('action')"
+        },
+        {
+          "name": "describes-technique",
+          "check": "output.includes('sand') || output.includes('file') || output.includes('remove')"
+        },
+        {
+          "name": "includes-verification",
+          "check": "output.includes('test') || output.includes('check') || output.includes('verify')"
+        }
+      ],
+      "files": []
+    }
+  ],
+  "metadata": {
+    "total_evals": 10,
+    "categories": {
+      "diagnostic": 3,
+      "care": 1,
+      "setup": 3,
+      "acoustic": 1,
+      "triage": 2
+    },
+    "assertions": {
+      "total": 40,
+      "per_eval_average": 4
+    },
+    "created": "2026-08-11",
+    "last_updated": "2026-08-11"
+  }
+}
